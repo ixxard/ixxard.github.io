@@ -1,6 +1,6 @@
 ---
 title: "First VM"
-description: "An introduction to Apple's Hypervisor.framework: create a VM in C, run three Arm64 instructions inside it, and decode why it exits."
+description: "An introduction to Apple's Hypervisor.framework."
 date: 2026-11-15T16:36:23+05:30
 draft: false
 tags: ["hypervisor", "low-level", "systems-programming", "investigation"]
