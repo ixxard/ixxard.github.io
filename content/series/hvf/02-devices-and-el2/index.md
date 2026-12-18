@@ -1,6 +1,6 @@
 ---
-title: "I took 27 exits just to say hello, now where the EL am I?"
-description: "A serial port, 27 exits and a guest running at an exception level its own feature register says is missing."
+title: "Devices and EL2"
+description: "I gave my guest a serial port, one byte led to another and now it’s sitting at EL2 telling me it hasn’t got one."
 date: 2026-12-18T23:37:11+05:30
 draft: false
 tags: ["hypervisor", "low-level", "systems-programming"]
