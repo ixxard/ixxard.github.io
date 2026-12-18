@@ -1,10 +1,14 @@
 ---
-title: "Devices and EL2"
+title: "How many VM exits does it take to print Hello World on Apple silicon?"
 description: "I gave my guest a serial port, one byte led to another and now it’s sitting at EL2 telling me it hasn’t got one."
 date: 2026-12-18T23:37:11+05:30
 draft: false
 tags: ["hypervisor", "low-level", "systems-programming"]
 ---
+
+**27.**
+
+Well, it took me 27. I could have just printed `Hello World`, but then how would you know I was saying hello from inside the VM?
 
 If you remember [Part 1](/series/hvf/01-first-vm/), the syndrome we got last time was `0x000000005a000007`.
 
@@ -266,7 +270,9 @@ Hello from inside the VM!
 [host] guest finished after 27 exits
 ```
 
-Twenty-seven exits to say hello! Count the 25 characters, add one for the newline and one for `hvc #0`. What about the terminating zero? Have a look at where `cbz` lands.
+There you go, 27. I had to go about printing all 25 characters of `Hello from inside the VM!` one byte at a time, the newline took another exit and then I had to come out of the VM once more to tell you I was done, `hvc #0`.
+
+What about the terminating zero? Have a look at where `cbz` lands. Now replace just `Hello from inside the VM!` with `Hello World`, leave the newline alone and run it again. I get 13. Apparently I could have saved myself 14 exits by keeping my whereabouts to myself.
 
 ## Adding zero and breaking everything
 
